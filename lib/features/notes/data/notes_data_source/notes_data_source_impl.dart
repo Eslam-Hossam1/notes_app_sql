@@ -8,13 +8,14 @@ import 'package:notes_app_sql/features/notes/domain/entities/note_entity.dart';
 
 class NotesDataSourceImpl implements NotesDataSource {
   final LocalSqlDatabaseService localSqlDatabaseService;
-
+  static int increatementalId = 0;
   NotesDataSourceImpl({required this.localSqlDatabaseService});
 
   @override
   Future<bool> addNote({required NoteEntity noteEntity}) async {
     try {
       NoteModel noteModel = NoteModel.fromEntity(noteEntity);
+      noteModel.id = increatementalId++;
       await localSqlDatabaseService.insert(
         table: NotesTable.tableName,
         row: noteModel.toJson(),

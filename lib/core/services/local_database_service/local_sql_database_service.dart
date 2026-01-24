@@ -1,4 +1,5 @@
 import 'dart:developer';
+import 'package:notes_app_sql/features/notes/data/table/notes_table.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart';
 
@@ -33,15 +34,7 @@ class LocalSqlDatabaseService {
   // إنشاء الجداول
   Future<void> _onCreate(Database db, int version) async {
     log('Creating database with version $version');
-    await db.execute('''
-      CREATE TABLE notes (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        title TEXT NOT NULL,
-        description TEXT,
-        color TEXT,
-        date TEXT
-      )
-    ''');
+    await db.execute(NotesTable.createTable);
   }
 
   // تحديث قاعدة البيانات
@@ -82,8 +75,6 @@ class LocalSqlDatabaseService {
     return await dbClient.insert(
       table,
       row,
-      conflictAlgorithm:
-          ConflictAlgorithm.replace, // يستبدل السجل إذا تكرر الـ ID
     );
   }
 

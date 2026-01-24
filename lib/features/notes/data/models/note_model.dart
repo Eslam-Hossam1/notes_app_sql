@@ -6,6 +6,7 @@ class NoteModel extends NoteEntity {
     required super.title,
     required super.description,
     required super.color,
+    required super.date,
   });
 
   // 1. من Map (Database) إلى Model
@@ -15,7 +16,8 @@ class NoteModel extends NoteEntity {
       id: json['id'] as int,
       title: json['title'] as String,
       description: json['description'] as String,
-      color: json['color'] as String,
+      color: json['color'] as int,
+      date: json['date'] as String,
     );
   }
 
@@ -27,6 +29,7 @@ class NoteModel extends NoteEntity {
       'title': title,
       'description': description,
       'color': color,
+      'date': date,
     };
   }
 
@@ -37,6 +40,7 @@ class NoteModel extends NoteEntity {
       title: entity.title,
       description: entity.description,
       color: entity.color,
+      date: entity.date,
     );
   }
 
@@ -47,6 +51,7 @@ class NoteModel extends NoteEntity {
       title: title,
       description: description,
       color: color,
+      date: date,
     );
   }
 }
